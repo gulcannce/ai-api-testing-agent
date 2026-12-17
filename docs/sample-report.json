@@ -1,0 +1,4211 @@
+{
+  "run": {
+    "spec_title": "Bookstore Demo API",
+    "target": "in-process app (http://testserver)",
+    "results": [
+      {
+        "case": {
+          "id": "health-positive-happy-path",
+          "endpoint": "GET /health",
+          "category": "positive",
+          "title": "GET /health succeeds with a valid request",
+          "target": null,
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            200
+          ],
+          "rationale": "The documented happy path must work and match the response schema."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/health",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 200,
+          "elapsed_ms": 12.1,
+          "headers": {
+            "content-length": "15",
+            "content-type": "application/json"
+          },
+          "body": {
+            "status": "ok"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 200, got 200"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "12 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 200 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "listBooks-positive-happy-path",
+          "endpoint": "GET /books",
+          "category": "positive",
+          "title": "GET /books succeeds with a valid request",
+          "target": null,
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            200
+          ],
+          "rationale": "The documented happy path must work and match the response schema."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 200,
+          "elapsed_ms": 4.8,
+          "headers": {
+            "content-length": "364",
+            "content-type": "application/json"
+          },
+          "body": [
+            {
+              "id": 1,
+              "title": "Clean Code",
+              "author": "Robert C. Martin",
+              "price": 32.5,
+              "stock": 12
+            },
+            {
+              "id": 2,
+              "title": "The Pragmatic Programmer",
+              "author": "Hunt & Thomas",
+              "price": 41.0,
+              "stock": 7
+            },
+            {
+              "id": 3,
+              "title": "Lessons Learned in Software Testing",
+              "author": "Kaner et al.",
+              "price": 38.9,
+              "stock": 4
+            },
+            {
+              "id": 4,
+              "title": "Explore It!",
+              "author": "Elisabeth Hendrickson",
+              "price": 29.0,
+              "stock": 9
+            }
+          ],
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 200, got 200"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "5 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 200 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "listBooks-auth-no-token",
+          "endpoint": "GET /books",
+          "category": "auth",
+          "title": "Request without a token is rejected",
+          "target": null,
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "none",
+          "expected_status": [
+            401
+          ],
+          "rationale": "Endpoints that require authentication must not serve anonymous clients."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books",
+          "headers": {},
+          "body": null
+        },
+        "response": {
+          "status": 401,
+          "elapsed_ms": 1.4,
+          "headers": {
+            "content-length": "33",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": "missing bearer token"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 401, got 401"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "1 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 401 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "listBooks-auth-invalid-token",
+          "endpoint": "GET /books",
+          "category": "auth",
+          "title": "Request with an invalid token is rejected",
+          "target": null,
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "invalid",
+          "expected_status": [
+            401
+          ],
+          "rationale": "Forged or expired tokens must be rejected."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 401,
+          "elapsed_ms": 1.5,
+          "headers": {
+            "content-length": "26",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": "invalid token"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 401, got 401"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "1 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 401 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "listBooks-boundary-limit-min-minus-1",
+          "endpoint": "GET /books",
+          "category": "boundary",
+          "title": "limit at min-minus-1 (0)",
+          "target": "limit",
+          "path_params": {},
+          "query": {
+            "limit": 0
+          },
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            422
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books?limit=0",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 2.1,
+          "headers": {
+            "content-length": "144",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "greater_than_equal",
+                "loc": [
+                  "query",
+                  "limit"
+                ],
+                "msg": "Input should be greater than or equal to 1",
+                "input": "0",
+                "ctx": {
+                  "ge": 1
+                }
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "2 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "listBooks-boundary-limit-min",
+          "endpoint": "GET /books",
+          "category": "boundary",
+          "title": "limit at min (1)",
+          "target": "limit",
+          "path_params": {},
+          "query": {
+            "limit": 1
+          },
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            200
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books?limit=1",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 200,
+          "elapsed_ms": 4.0,
+          "headers": {
+            "content-length": "83",
+            "content-type": "application/json"
+          },
+          "body": [
+            {
+              "id": 1,
+              "title": "Clean Code",
+              "author": "Robert C. Martin",
+              "price": 32.5,
+              "stock": 12
+            }
+          ],
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 200, got 200"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "4 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 200 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "listBooks-boundary-limit-max",
+          "endpoint": "GET /books",
+          "category": "boundary",
+          "title": "limit at max (50)",
+          "target": "limit",
+          "path_params": {},
+          "query": {
+            "limit": 50
+          },
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            200
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books?limit=50",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 200,
+          "elapsed_ms": 3.5,
+          "headers": {
+            "content-length": "364",
+            "content-type": "application/json"
+          },
+          "body": [
+            {
+              "id": 1,
+              "title": "Clean Code",
+              "author": "Robert C. Martin",
+              "price": 32.5,
+              "stock": 12
+            },
+            {
+              "id": 2,
+              "title": "The Pragmatic Programmer",
+              "author": "Hunt & Thomas",
+              "price": 41.0,
+              "stock": 7
+            },
+            {
+              "id": 3,
+              "title": "Lessons Learned in Software Testing",
+              "author": "Kaner et al.",
+              "price": 38.9,
+              "stock": 4
+            },
+            {
+              "id": 4,
+              "title": "Explore It!",
+              "author": "Elisabeth Hendrickson",
+              "price": 29.0,
+              "stock": 9
+            }
+          ],
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 200, got 200"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "4 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 200 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "listBooks-boundary-limit-max-plus-1",
+          "endpoint": "GET /books",
+          "category": "boundary",
+          "title": "limit at max-plus-1 (51)",
+          "target": "limit",
+          "path_params": {},
+          "query": {
+            "limit": 51
+          },
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            422
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books?limit=51",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 1.1,
+          "headers": {
+            "content-length": "141",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "less_than_equal",
+                "loc": [
+                  "query",
+                  "limit"
+                ],
+                "msg": "Input should be less than or equal to 50",
+                "input": "51",
+                "ctx": {
+                  "le": 50
+                }
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "1 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "searchBooks-positive-happy-path",
+          "endpoint": "GET /books/search",
+          "category": "positive",
+          "title": "GET /books/search succeeds with a valid request",
+          "target": null,
+          "path_params": {},
+          "query": {
+            "q": "code"
+          },
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            200
+          ],
+          "rationale": "The documented happy path must work and match the response schema."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books/search?q=code",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 200,
+          "elapsed_ms": 1204.3,
+          "headers": {
+            "content-length": "83",
+            "content-type": "application/json"
+          },
+          "body": [
+            {
+              "id": 1,
+              "title": "Clean Code",
+              "author": "Robert C. Martin",
+              "price": 32.5,
+              "stock": 12
+            }
+          ],
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 200, got 200"
+          },
+          {
+            "name": "latency",
+            "passed": false,
+            "message": "1204 ms (limit 500 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 200 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "searchBooks-auth-no-token",
+          "endpoint": "GET /books/search",
+          "category": "auth",
+          "title": "Request without a token is rejected",
+          "target": null,
+          "path_params": {},
+          "query": {
+            "q": "code"
+          },
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "none",
+          "expected_status": [
+            401
+          ],
+          "rationale": "Endpoints that require authentication must not serve anonymous clients."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books/search?q=code",
+          "headers": {},
+          "body": null
+        },
+        "response": {
+          "status": 401,
+          "elapsed_ms": 1.2,
+          "headers": {
+            "content-length": "33",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": "missing bearer token"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 401, got 401"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "1 ms (limit 500 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 401 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "searchBooks-auth-invalid-token",
+          "endpoint": "GET /books/search",
+          "category": "auth",
+          "title": "Request with an invalid token is rejected",
+          "target": null,
+          "path_params": {},
+          "query": {
+            "q": "code"
+          },
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "invalid",
+          "expected_status": [
+            401
+          ],
+          "rationale": "Forged or expired tokens must be rejected."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books/search?q=code",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 401,
+          "elapsed_ms": 1.1,
+          "headers": {
+            "content-length": "26",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": "invalid token"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 401, got 401"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "1 ms (limit 500 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 401 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "searchBooks-negative-missing-q",
+          "endpoint": "GET /books/search",
+          "category": "negative",
+          "title": "Missing required query parameter q",
+          "target": "q",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            422
+          ],
+          "rationale": "Required parameters must be enforced."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books/search",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 1.3,
+          "headers": {
+            "content-length": "87",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "missing",
+                "loc": [
+                  "query",
+                  "q"
+                ],
+                "msg": "Field required",
+                "input": null
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "1 ms (limit 500 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "searchBooks-boundary-q-min-length-minus-1",
+          "endpoint": "GET /books/search",
+          "category": "boundary",
+          "title": "q at min-length-minus-1 ('c')",
+          "target": "q",
+          "path_params": {},
+          "query": {
+            "q": "c"
+          },
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            422
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books/search?q=c",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 1.0,
+          "headers": {
+            "content-length": "144",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "string_too_short",
+                "loc": [
+                  "query",
+                  "q"
+                ],
+                "msg": "String should have at least 2 characters",
+                "input": "c",
+                "ctx": {
+                  "min_length": 2
+                }
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "1 ms (limit 500 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "searchBooks-boundary-q-min-length",
+          "endpoint": "GET /books/search",
+          "category": "boundary",
+          "title": "q at min-length ('co')",
+          "target": "q",
+          "path_params": {},
+          "query": {
+            "q": "co"
+          },
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            200
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books/search?q=co",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 200,
+          "elapsed_ms": 1202.8,
+          "headers": {
+            "content-length": "83",
+            "content-type": "application/json"
+          },
+          "body": [
+            {
+              "id": 1,
+              "title": "Clean Code",
+              "author": "Robert C. Martin",
+              "price": 32.5,
+              "stock": 12
+            }
+          ],
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 200, got 200"
+          },
+          {
+            "name": "latency",
+            "passed": false,
+            "message": "1203 ms (limit 500 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 200 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "searchBooks-boundary-q-max-length",
+          "endpoint": "GET /books/search",
+          "category": "boundary",
+          "title": "q at max-length ('codecodecodecodecodecodecodecodecodecod)",
+          "target": "q",
+          "path_params": {},
+          "query": {
+            "q": "codecodecodecodecodecodecodecodecodecodecodecodeco"
+          },
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            200
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books/search?q=codecodecodecodecodecodecodecodecodecodecodecodeco",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 200,
+          "elapsed_ms": 1203.3,
+          "headers": {
+            "content-length": "2",
+            "content-type": "application/json"
+          },
+          "body": [],
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 200, got 200"
+          },
+          {
+            "name": "latency",
+            "passed": false,
+            "message": "1203 ms (limit 500 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 200 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "searchBooks-boundary-q-max-length-plus-1",
+          "endpoint": "GET /books/search",
+          "category": "boundary",
+          "title": "q at max-length-plus-1 ('codecodecodecodecodecodecodecodecodecod)",
+          "target": "q",
+          "path_params": {},
+          "query": {
+            "q": "codecodecodecodecodecodecodecodecodecodecodecodecod"
+          },
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            422
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books/search?q=codecodecodecodecodecodecodecodecodecodecodecodecod",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 0.7,
+          "headers": {
+            "content-length": "194",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "string_too_long",
+                "loc": [
+                  "query",
+                  "q"
+                ],
+                "msg": "String should have at most 50 characters",
+                "input": "codecodecodecodecodecodecodecodecodecodecodecodecod",
+                "ctx": {
+                  "max_length": 50
+                }
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "1 ms (limit 500 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "getBook-positive-happy-path",
+          "endpoint": "GET /books/{book_id}",
+          "category": "positive",
+          "title": "GET /books/{book_id} succeeds with a valid request",
+          "target": null,
+          "path_params": {
+            "book_id": 1
+          },
+          "query": {},
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            200
+          ],
+          "rationale": "The documented happy path must work and match the response schema."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books/1",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 200,
+          "elapsed_ms": 1.5,
+          "headers": {
+            "content-length": "81",
+            "content-type": "application/json"
+          },
+          "body": {
+            "id": 1,
+            "title": "Clean Code",
+            "author": "Robert C. Martin",
+            "price": 32.5,
+            "stock": 12
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 200, got 200"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "1 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 200 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "getBook-auth-no-token",
+          "endpoint": "GET /books/{book_id}",
+          "category": "auth",
+          "title": "Request without a token is rejected",
+          "target": null,
+          "path_params": {
+            "book_id": 1
+          },
+          "query": {},
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "none",
+          "expected_status": [
+            401
+          ],
+          "rationale": "Endpoints that require authentication must not serve anonymous clients."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books/1",
+          "headers": {},
+          "body": null
+        },
+        "response": {
+          "status": 401,
+          "elapsed_ms": 0.3,
+          "headers": {
+            "content-length": "33",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": "missing bearer token"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 401, got 401"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "0 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 401 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "getBook-auth-invalid-token",
+          "endpoint": "GET /books/{book_id}",
+          "category": "auth",
+          "title": "Request with an invalid token is rejected",
+          "target": null,
+          "path_params": {
+            "book_id": 1
+          },
+          "query": {},
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "invalid",
+          "expected_status": [
+            401
+          ],
+          "rationale": "Forged or expired tokens must be rejected."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books/1",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 401,
+          "elapsed_ms": 0.3,
+          "headers": {
+            "content-length": "26",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": "invalid token"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 401, got 401"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "0 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 401 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "getBook-negative-book-id-not-found",
+          "endpoint": "GET /books/{book_id}",
+          "category": "negative",
+          "title": "Unknown book_id returns 404",
+          "target": "book_id",
+          "path_params": {
+            "book_id": 999999
+          },
+          "query": {},
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            404
+          ],
+          "rationale": "Lookups of missing resources must return 404, not 500 or 200."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books/999999",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 500,
+          "elapsed_ms": 1.1,
+          "headers": {
+            "content-length": "34",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": "Internal Server Error"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": false,
+            "message": "expected 404, got 500"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "1 ms (limit 1000 ms)"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "getBook-negative-book-id-wrong-type",
+          "endpoint": "GET /books/{book_id}",
+          "category": "negative",
+          "title": "Non-integer book_id is rejected",
+          "target": "book_id",
+          "path_params": {
+            "book_id": "not-a-number"
+          },
+          "query": {},
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            422
+          ],
+          "rationale": "Malformed identifiers must be rejected before reaching business logic."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books/not-a-number",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 0.3,
+          "headers": {
+            "content-length": "161",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "int_parsing",
+                "loc": [
+                  "path",
+                  "book_id"
+                ],
+                "msg": "Input should be a valid integer, unable to parse string as an integer",
+                "input": "not-a-number"
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "0 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "getBook-boundary-book-id-min-minus-1",
+          "endpoint": "GET /books/{book_id}",
+          "category": "boundary",
+          "title": "book_id at min-minus-1 (0)",
+          "target": "book_id",
+          "path_params": {
+            "book_id": 0
+          },
+          "query": {},
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            404,
+            422
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books/0",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 500,
+          "elapsed_ms": 0.7,
+          "headers": {
+            "content-length": "34",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": "Internal Server Error"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": false,
+            "message": "expected 404 or 422, got 500"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "1 ms (limit 1000 ms)"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "getBook-boundary-book-id-min",
+          "endpoint": "GET /books/{book_id}",
+          "category": "boundary",
+          "title": "book_id at min (1)",
+          "target": "book_id",
+          "path_params": {
+            "book_id": 1
+          },
+          "query": {},
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            200
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://testserver/books/1",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 200,
+          "elapsed_ms": 0.6,
+          "headers": {
+            "content-length": "81",
+            "content-type": "application/json"
+          },
+          "body": {
+            "id": 1,
+            "title": "Clean Code",
+            "author": "Robert C. Martin",
+            "price": 32.5,
+            "stock": 12
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 200, got 200"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "1 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 200 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "deleteBook-positive-happy-path",
+          "endpoint": "DELETE /books/{book_id}",
+          "category": "positive",
+          "title": "DELETE /books/{book_id} succeeds with a valid request",
+          "target": null,
+          "path_params": {
+            "book_id": 1
+          },
+          "query": {},
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            204
+          ],
+          "rationale": "The documented happy path must work and match the response schema."
+        },
+        "request": {
+          "method": "DELETE",
+          "url": "http://testserver/books/1",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 204,
+          "elapsed_ms": 3.7,
+          "headers": {},
+          "body": null,
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 204, got 204"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "4 ms (limit 1000 ms)"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "deleteBook-auth-no-token",
+          "endpoint": "DELETE /books/{book_id}",
+          "category": "auth",
+          "title": "Request without a token is rejected",
+          "target": null,
+          "path_params": {
+            "book_id": 1
+          },
+          "query": {},
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "none",
+          "expected_status": [
+            401
+          ],
+          "rationale": "Endpoints that require authentication must not serve anonymous clients."
+        },
+        "request": {
+          "method": "DELETE",
+          "url": "http://testserver/books/1",
+          "headers": {},
+          "body": null
+        },
+        "response": {
+          "status": 401,
+          "elapsed_ms": 1.6,
+          "headers": {
+            "content-length": "33",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": "missing bearer token"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 401, got 401"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "2 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 401 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "deleteBook-auth-invalid-token",
+          "endpoint": "DELETE /books/{book_id}",
+          "category": "auth",
+          "title": "Request with an invalid token is rejected",
+          "target": null,
+          "path_params": {
+            "book_id": 1
+          },
+          "query": {},
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "invalid",
+          "expected_status": [
+            401
+          ],
+          "rationale": "Forged or expired tokens must be rejected."
+        },
+        "request": {
+          "method": "DELETE",
+          "url": "http://testserver/books/1",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 401,
+          "elapsed_ms": 1.9,
+          "headers": {
+            "content-length": "26",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": "invalid token"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 401, got 401"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "2 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 401 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "deleteBook-auth-insufficient-role",
+          "endpoint": "DELETE /books/{book_id}",
+          "category": "auth",
+          "title": "Low-privilege token is forbidden",
+          "target": null,
+          "path_params": {
+            "book_id": 1
+          },
+          "query": {},
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "limited",
+          "expected_status": [
+            403
+          ],
+          "rationale": "Role checks must stop authenticated users without the required permission."
+        },
+        "request": {
+          "method": "DELETE",
+          "url": "http://testserver/books/1",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 403,
+          "elapsed_ms": 3.5,
+          "headers": {
+            "content-length": "32",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": "admin role required"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 403, got 403"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "3 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 403 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "deleteBook-negative-book-id-not-found",
+          "endpoint": "DELETE /books/{book_id}",
+          "category": "negative",
+          "title": "Unknown book_id returns 404",
+          "target": "book_id",
+          "path_params": {
+            "book_id": 999999
+          },
+          "query": {},
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            404
+          ],
+          "rationale": "Lookups of missing resources must return 404, not 500 or 200."
+        },
+        "request": {
+          "method": "DELETE",
+          "url": "http://testserver/books/999999",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 404,
+          "elapsed_ms": 2.9,
+          "headers": {
+            "content-length": "27",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": "book not found"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 404, got 404"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "3 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 404 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "deleteBook-negative-book-id-wrong-type",
+          "endpoint": "DELETE /books/{book_id}",
+          "category": "negative",
+          "title": "Non-integer book_id is rejected",
+          "target": "book_id",
+          "path_params": {
+            "book_id": "not-a-number"
+          },
+          "query": {},
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            400,
+            422
+          ],
+          "rationale": "Malformed identifiers must be rejected before reaching business logic."
+        },
+        "request": {
+          "method": "DELETE",
+          "url": "http://testserver/books/not-a-number",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 1.6,
+          "headers": {
+            "content-length": "161",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "int_parsing",
+                "loc": [
+                  "path",
+                  "book_id"
+                ],
+                "msg": "Input should be a valid integer, unable to parse string as an integer",
+                "input": "not-a-number"
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 400 or 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "2 ms (limit 1000 ms)"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "deleteBook-boundary-book-id-min-minus-1",
+          "endpoint": "DELETE /books/{book_id}",
+          "category": "boundary",
+          "title": "book_id at min-minus-1 (0)",
+          "target": "book_id",
+          "path_params": {
+            "book_id": 0
+          },
+          "query": {},
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            400,
+            404,
+            422
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "DELETE",
+          "url": "http://testserver/books/0",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 404,
+          "elapsed_ms": 1.8,
+          "headers": {
+            "content-length": "27",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": "book not found"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 400 or 404 or 422, got 404"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "2 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 404 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-positive-happy-path",
+          "endpoint": "POST /orders",
+          "category": "positive",
+          "title": "POST /orders succeeds with a valid request",
+          "target": null,
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "WELCOME10"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            201
+          ],
+          "rationale": "The documented happy path must work and match the response schema."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "WELCOME10"
+          }
+        },
+        "response": {
+          "status": 201,
+          "elapsed_ms": 15.8,
+          "headers": {
+            "content-length": "65",
+            "content-type": "application/json"
+          },
+          "body": {
+            "id": 1,
+            "book_id": 1,
+            "quantity": 2,
+            "total": 65.0,
+            "status": "created"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 201, got 201"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "16 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 201 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-auth-no-token",
+          "endpoint": "POST /orders",
+          "category": "auth",
+          "title": "Request without a token is rejected",
+          "target": null,
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "WELCOME10"
+          },
+          "send_body": true,
+          "auth": "none",
+          "expected_status": [
+            401
+          ],
+          "rationale": "Endpoints that require authentication must not serve anonymous clients."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "WELCOME10"
+          }
+        },
+        "response": {
+          "status": 401,
+          "elapsed_ms": 6.5,
+          "headers": {
+            "content-length": "33",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": "missing bearer token"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 401, got 401"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "7 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 401 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-auth-invalid-token",
+          "endpoint": "POST /orders",
+          "category": "auth",
+          "title": "Request with an invalid token is rejected",
+          "target": null,
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "WELCOME10"
+          },
+          "send_body": true,
+          "auth": "invalid",
+          "expected_status": [
+            401
+          ],
+          "rationale": "Forged or expired tokens must be rejected."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "WELCOME10"
+          }
+        },
+        "response": {
+          "status": 401,
+          "elapsed_ms": 7.7,
+          "headers": {
+            "content-length": "26",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": "invalid token"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 401, got 401"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "8 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 401 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-negative-empty-body",
+          "endpoint": "POST /orders",
+          "category": "negative",
+          "title": "Request without a body is rejected",
+          "target": null,
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": null,
+          "send_body": false,
+          "auth": "default",
+          "expected_status": [
+            422
+          ],
+          "rationale": "A required body must not be optional in practice."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": null
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 4.8,
+          "headers": {
+            "content-length": "82",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "missing",
+                "loc": [
+                  "body"
+                ],
+                "msg": "Field required",
+                "input": null
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "5 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-negative-missing-book-id",
+          "endpoint": "POST /orders",
+          "category": "negative",
+          "title": "Missing required field book_id",
+          "target": "book_id",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "quantity": 2,
+            "coupon": "WELCOME10"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            422
+          ],
+          "rationale": "`book_id` is required by the contract."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "quantity": 2,
+            "coupon": "WELCOME10"
+          }
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 3.2,
+          "headers": {
+            "content-length": "123",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "missing",
+                "loc": [
+                  "body",
+                  "book_id"
+                ],
+                "msg": "Field required",
+                "input": {
+                  "quantity": 2,
+                  "coupon": "WELCOME10"
+                }
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "3 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-negative-missing-quantity",
+          "endpoint": "POST /orders",
+          "category": "negative",
+          "title": "Missing required field quantity",
+          "target": "quantity",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "coupon": "WELCOME10"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            422
+          ],
+          "rationale": "`quantity` is required by the contract."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "coupon": "WELCOME10"
+          }
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 3.8,
+          "headers": {
+            "content-length": "123",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "missing",
+                "loc": [
+                  "body",
+                  "quantity"
+                ],
+                "msg": "Field required",
+                "input": {
+                  "book_id": 1,
+                  "coupon": "WELCOME10"
+                }
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "4 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-negative-book-id-wrong-type",
+          "endpoint": "POST /orders",
+          "category": "negative",
+          "title": "Wrong type for book_id",
+          "target": "book_id",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": "not-a-number",
+            "quantity": 2,
+            "coupon": "WELCOME10"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            422
+          ],
+          "rationale": "Type coercion bugs let invalid data into storage."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": "not-a-number",
+            "quantity": 2,
+            "coupon": "WELCOME10"
+          }
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 2.8,
+          "headers": {
+            "content-length": "161",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "int_parsing",
+                "loc": [
+                  "body",
+                  "book_id"
+                ],
+                "msg": "Input should be a valid integer, unable to parse string as an integer",
+                "input": "not-a-number"
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "3 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-negative-quantity-wrong-type",
+          "endpoint": "POST /orders",
+          "category": "negative",
+          "title": "Wrong type for quantity",
+          "target": "quantity",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": "not-a-number",
+            "coupon": "WELCOME10"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            422
+          ],
+          "rationale": "Type coercion bugs let invalid data into storage."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "quantity": "not-a-number",
+            "coupon": "WELCOME10"
+          }
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 3.1,
+          "headers": {
+            "content-length": "162",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "int_parsing",
+                "loc": [
+                  "body",
+                  "quantity"
+                ],
+                "msg": "Input should be a valid integer, unable to parse string as an integer",
+                "input": "not-a-number"
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "3 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-negative-coupon-wrong-type",
+          "endpoint": "POST /orders",
+          "category": "negative",
+          "title": "Wrong type for coupon",
+          "target": "coupon",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": 12345
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            422
+          ],
+          "rationale": "Type coercion bugs let invalid data into storage."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": 12345
+          }
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 2.5,
+          "headers": {
+            "content-length": "112",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "string_type",
+                "loc": [
+                  "body",
+                  "coupon"
+                ],
+                "msg": "Input should be a valid string",
+                "input": 12345
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "2 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-negative-unknown-field",
+          "endpoint": "POST /orders",
+          "category": "negative",
+          "title": "Unknown field is rejected",
+          "target": null,
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "WELCOME10",
+            "is_admin": true
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            422
+          ],
+          "rationale": "additionalProperties: false must be enforced (mass-assignment protection)."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "WELCOME10",
+            "is_admin": true
+          }
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 3.1,
+          "headers": {
+            "content-length": "117",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "extra_forbidden",
+                "loc": [
+                  "body",
+                  "is_admin"
+                ],
+                "msg": "Extra inputs are not permitted",
+                "input": true
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "3 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-boundary-book-id-min-minus-1",
+          "endpoint": "POST /orders",
+          "category": "boundary",
+          "title": "book_id at min-minus-1 (0)",
+          "target": "book_id",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 0,
+            "quantity": 2,
+            "coupon": "WELCOME10"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            422
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 0,
+            "quantity": 2,
+            "coupon": "WELCOME10"
+          }
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 3.1,
+          "headers": {
+            "content-length": "143",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "greater_than_equal",
+                "loc": [
+                  "body",
+                  "book_id"
+                ],
+                "msg": "Input should be greater than or equal to 1",
+                "input": 0,
+                "ctx": {
+                  "ge": 1
+                }
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "3 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-boundary-book-id-min",
+          "endpoint": "POST /orders",
+          "category": "boundary",
+          "title": "book_id at min (1)",
+          "target": "book_id",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "WELCOME10"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            201
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "WELCOME10"
+          }
+        },
+        "response": {
+          "status": 201,
+          "elapsed_ms": 6.2,
+          "headers": {
+            "content-length": "65",
+            "content-type": "application/json"
+          },
+          "body": {
+            "id": 3,
+            "book_id": 1,
+            "quantity": 2,
+            "total": 65.0,
+            "status": "created"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 201, got 201"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "6 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 201 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-boundary-quantity-min-minus-1",
+          "endpoint": "POST /orders",
+          "category": "boundary",
+          "title": "quantity at min-minus-1 (0)",
+          "target": "quantity",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": 0,
+            "coupon": "WELCOME10"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            422
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "quantity": 0,
+            "coupon": "WELCOME10"
+          }
+        },
+        "response": {
+          "status": 201,
+          "elapsed_ms": 4.6,
+          "headers": {
+            "content-length": "64",
+            "content-type": "application/json"
+          },
+          "body": {
+            "id": 2,
+            "book_id": 1,
+            "quantity": 0,
+            "total": 0.0,
+            "status": "created"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": false,
+            "message": "expected 422, got 201"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "5 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": false,
+            "message": "quantity: 0 is less than the minimum of 1"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-boundary-quantity-min",
+          "endpoint": "POST /orders",
+          "category": "boundary",
+          "title": "quantity at min (1)",
+          "target": "quantity",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": 1,
+            "coupon": "WELCOME10"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            201
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "quantity": 1,
+            "coupon": "WELCOME10"
+          }
+        },
+        "response": {
+          "status": 201,
+          "elapsed_ms": 5.0,
+          "headers": {
+            "content-length": "65",
+            "content-type": "application/json"
+          },
+          "body": {
+            "id": 4,
+            "book_id": 1,
+            "quantity": 1,
+            "total": 32.5,
+            "status": "created"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 201, got 201"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "5 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 201 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-boundary-quantity-max",
+          "endpoint": "POST /orders",
+          "category": "boundary",
+          "title": "quantity at max (10)",
+          "target": "quantity",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": 10,
+            "coupon": "WELCOME10"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            201
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "quantity": 10,
+            "coupon": "WELCOME10"
+          }
+        },
+        "response": {
+          "status": 201,
+          "elapsed_ms": 5.9,
+          "headers": {
+            "content-length": "67",
+            "content-type": "application/json"
+          },
+          "body": {
+            "id": 6,
+            "book_id": 1,
+            "quantity": 10,
+            "total": 325.0,
+            "status": "created"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 201, got 201"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "6 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 201 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-boundary-quantity-max-plus-1",
+          "endpoint": "POST /orders",
+          "category": "boundary",
+          "title": "quantity at max-plus-1 (11)",
+          "target": "quantity",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": 11,
+            "coupon": "WELCOME10"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            422
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "quantity": 11,
+            "coupon": "WELCOME10"
+          }
+        },
+        "response": {
+          "status": 201,
+          "elapsed_ms": 6.5,
+          "headers": {
+            "content-length": "67",
+            "content-type": "application/json"
+          },
+          "body": {
+            "id": 5,
+            "book_id": 1,
+            "quantity": 11,
+            "total": 357.5,
+            "status": "created"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": false,
+            "message": "expected 422, got 201"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "7 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": false,
+            "message": "quantity: 11 is greater than the maximum of 10"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-boundary-coupon-min-length-minus-1",
+          "endpoint": "POST /orders",
+          "category": "boundary",
+          "title": "coupon at min-length-minus-1 ('WE')",
+          "target": "coupon",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "WE"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            422
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "WE"
+          }
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 2.3,
+          "headers": {
+            "content-length": "149",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "string_too_short",
+                "loc": [
+                  "body",
+                  "coupon"
+                ],
+                "msg": "String should have at least 3 characters",
+                "input": "WE",
+                "ctx": {
+                  "min_length": 3
+                }
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "2 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-boundary-coupon-min-length",
+          "endpoint": "POST /orders",
+          "category": "boundary",
+          "title": "coupon at min-length ('WEL')",
+          "target": "coupon",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "WEL"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            201
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "WEL"
+          }
+        },
+        "response": {
+          "status": 201,
+          "elapsed_ms": 7.5,
+          "headers": {
+            "content-length": "65",
+            "content-type": "application/json"
+          },
+          "body": {
+            "id": 8,
+            "book_id": 1,
+            "quantity": 2,
+            "total": 65.0,
+            "status": "created"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 201, got 201"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "7 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 201 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-boundary-coupon-max-length",
+          "endpoint": "POST /orders",
+          "category": "boundary",
+          "title": "coupon at max-length ('WELCOME10WELCOME10WE')",
+          "target": "coupon",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "WELCOME10WELCOME10WE"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            201
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "WELCOME10WELCOME10WE"
+          }
+        },
+        "response": {
+          "status": 201,
+          "elapsed_ms": 5.9,
+          "headers": {
+            "content-length": "65",
+            "content-type": "application/json"
+          },
+          "body": {
+            "id": 7,
+            "book_id": 1,
+            "quantity": 2,
+            "total": 65.0,
+            "status": "created"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 201, got 201"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "6 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 201 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-boundary-coupon-max-length-plus-1",
+          "endpoint": "POST /orders",
+          "category": "boundary",
+          "title": "coupon at max-length-plus-1 ('WELCOME10WELCOME10WEL')",
+          "target": "coupon",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "WELCOME10WELCOME10WEL"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            422
+          ],
+          "rationale": "Off-by-one errors live exactly at documented limits."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "WELCOME10WELCOME10WEL"
+          }
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 2.6,
+          "headers": {
+            "content-length": "168",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "string_too_long",
+                "loc": [
+                  "body",
+                  "coupon"
+                ],
+                "msg": "String should have at most 20 characters",
+                "input": "WELCOME10WELCOME10WEL",
+                "ctx": {
+                  "max_length": 20
+                }
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "3 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-fuzz-array-body",
+          "endpoint": "POST /orders",
+          "category": "fuzz",
+          "title": "Malformed body: array-body",
+          "target": null,
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": [
+            {
+              "book_id": 1,
+              "quantity": 2,
+              "coupon": "WELCOME10"
+            }
+          ],
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            404,
+            422
+          ],
+          "rationale": "Unexpected JSON shapes must produce a 4xx, not a crash."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": [
+            {
+              "book_id": 1,
+              "quantity": 2,
+              "coupon": "WELCOME10"
+            }
+          ]
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 2.4,
+          "headers": {
+            "content-length": "194",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "model_attributes_type",
+                "loc": [
+                  "body"
+                ],
+                "msg": "Input should be a valid dictionary or object to extract fields from",
+                "input": [
+                  {
+                    "book_id": 1,
+                    "quantity": 2,
+                    "coupon": "WELCOME10"
+                  }
+                ]
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 404 or 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "2 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-fuzz-string-body",
+          "endpoint": "POST /orders",
+          "category": "fuzz",
+          "title": "Malformed body: string-body",
+          "target": null,
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": "not json object",
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            404,
+            422
+          ],
+          "rationale": "Unexpected JSON shapes must produce a 4xx, not a crash."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": "not json object"
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 2.2,
+          "headers": {
+            "content-length": "162",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "model_attributes_type",
+                "loc": [
+                  "body"
+                ],
+                "msg": "Input should be a valid dictionary or object to extract fields from",
+                "input": "not json object"
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 404 or 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "2 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-fuzz-empty-object",
+          "endpoint": "POST /orders",
+          "category": "fuzz",
+          "title": "Malformed body: empty-object",
+          "target": null,
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {},
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            404,
+            422
+          ],
+          "rationale": "Unexpected JSON shapes must produce a 4xx, not a crash."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {}
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 2.9,
+          "headers": {
+            "content-length": "169",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "missing",
+                "loc": [
+                  "body",
+                  "book_id"
+                ],
+                "msg": "Field required",
+                "input": {}
+              },
+              {
+                "type": "missing",
+                "loc": [
+                  "body",
+                  "quantity"
+                ],
+                "msg": "Field required",
+                "input": {}
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 404 or 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "3 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-fuzz-book-id-int-overflow",
+          "endpoint": "POST /orders",
+          "category": "fuzz",
+          "title": "book_id = 2^63 (integer overflow)",
+          "target": "book_id",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 9223372036854775808,
+            "quantity": 2,
+            "coupon": "WELCOME10"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            201,
+            404,
+            422
+          ],
+          "rationale": "Values beyond 64-bit range break storage and arithmetic."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 9223372036854775808,
+            "quantity": 2,
+            "coupon": "WELCOME10"
+          }
+        },
+        "response": {
+          "status": 404,
+          "elapsed_ms": 4.4,
+          "headers": {
+            "content-length": "27",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": "book not found"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 201 or 404 or 422, got 404"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "4 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 404 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-fuzz-book-id-negative",
+          "endpoint": "POST /orders",
+          "category": "fuzz",
+          "title": "book_id = -1",
+          "target": "book_id",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": -1,
+            "quantity": 2,
+            "coupon": "WELCOME10"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            404,
+            422
+          ],
+          "rationale": "Negative quantities and ids are a classic business-logic hole."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": -1,
+            "quantity": 2,
+            "coupon": "WELCOME10"
+          }
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 2.9,
+          "headers": {
+            "content-length": "144",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "greater_than_equal",
+                "loc": [
+                  "body",
+                  "book_id"
+                ],
+                "msg": "Input should be greater than or equal to 1",
+                "input": -1,
+                "ctx": {
+                  "ge": 1
+                }
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 404 or 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "3 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-fuzz-quantity-int-overflow",
+          "endpoint": "POST /orders",
+          "category": "fuzz",
+          "title": "quantity = 2^63 (integer overflow)",
+          "target": "quantity",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": 9223372036854775808,
+            "coupon": "WELCOME10"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            404,
+            422
+          ],
+          "rationale": "Values beyond 64-bit range break storage and arithmetic."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "quantity": 9223372036854775808,
+            "coupon": "WELCOME10"
+          }
+        },
+        "response": {
+          "status": 201,
+          "elapsed_ms": 4.6,
+          "headers": {
+            "content-length": "100",
+            "content-type": "application/json"
+          },
+          "body": {
+            "id": 9,
+            "book_id": 1,
+            "quantity": 9223372036854775808,
+            "total": 2.997595911977802e+20,
+            "status": "created"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": false,
+            "message": "expected 404 or 422, got 201"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "5 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": false,
+            "message": "quantity: 9223372036854775808 is greater than the maximum of 10"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-fuzz-quantity-negative",
+          "endpoint": "POST /orders",
+          "category": "fuzz",
+          "title": "quantity = -1",
+          "target": "quantity",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": -1,
+            "coupon": "WELCOME10"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            404,
+            422
+          ],
+          "rationale": "Negative quantities and ids are a classic business-logic hole."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "quantity": -1,
+            "coupon": "WELCOME10"
+          }
+        },
+        "response": {
+          "status": 201,
+          "elapsed_ms": 4.6,
+          "headers": {
+            "content-length": "68",
+            "content-type": "application/json"
+          },
+          "body": {
+            "id": 11,
+            "book_id": 1,
+            "quantity": -1,
+            "total": -32.5,
+            "status": "created"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": false,
+            "message": "expected 404 or 422, got 201"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "5 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": false,
+            "message": "quantity: -1 is less than the minimum of 1; total: -32.5 is less than the minimum of 0"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-fuzz-coupon-sql-injection",
+          "endpoint": "POST /orders",
+          "category": "fuzz",
+          "title": "coupon contains sql-injection payload",
+          "target": "coupon",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "' OR '1'='1' --"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            201,
+            404,
+            422
+          ],
+          "rationale": "Hostile strings must be stored or rejected, never executed or crash the server."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "' OR '1'='1' --"
+          }
+        },
+        "response": {
+          "status": 201,
+          "elapsed_ms": 3.9,
+          "headers": {
+            "content-length": "66",
+            "content-type": "application/json"
+          },
+          "body": {
+            "id": 10,
+            "book_id": 1,
+            "quantity": 2,
+            "total": 65.0,
+            "status": "created"
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 201 or 404 or 422, got 201"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "4 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 201 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-fuzz-coupon-script-tag",
+          "endpoint": "POST /orders",
+          "category": "fuzz",
+          "title": "coupon contains script-tag payload",
+          "target": "coupon",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "<script>alert(1)</script>"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            404,
+            422
+          ],
+          "rationale": "Hostile strings must be stored or rejected, never executed or crash the server."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "<script>alert(1)</script>"
+          }
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 1.9,
+          "headers": {
+            "content-length": "172",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "string_too_long",
+                "loc": [
+                  "body",
+                  "coupon"
+                ],
+                "msg": "String should have at most 20 characters",
+                "input": "<script>alert(1)</script>",
+                "ctx": {
+                  "max_length": 20
+                }
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 404 or 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "2 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-fuzz-coupon-unicode",
+          "endpoint": "POST /orders",
+          "category": "fuzz",
+          "title": "coupon contains unicode payload",
+          "target": "coupon",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "Zażółć gęślą jaźń 🚀 中文"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            404,
+            422
+          ],
+          "rationale": "Hostile strings must be stored or rejected, never executed or crash the server."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "Zażółć gęślą jaźń 🚀 中文"
+          }
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 2.8,
+          "headers": {
+            "content-length": "185",
+            "content-type": "application/json"
+          },
+          "body": {
+            "detail": [
+              {
+                "type": "string_too_long",
+                "loc": [
+                  "body",
+                  "coupon"
+                ],
+                "msg": "String should have at most 20 characters",
+                "input": "Zażółć gęślą jaźń 🚀 中文",
+                "ctx": {
+                  "max_length": 20
+                }
+              }
+            ]
+          },
+          "body_truncated": false
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 404 or 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "3 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      },
+      {
+        "case": {
+          "id": "createOrder-fuzz-coupon-10k-chars",
+          "endpoint": "POST /orders",
+          "category": "fuzz",
+          "title": "coupon with 10,000 characters",
+          "target": "coupon",
+          "path_params": {},
+          "query": {},
+          "headers": {},
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "samplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamp"
+          },
+          "send_body": true,
+          "auth": "default",
+          "expected_status": [
+            404,
+            422
+          ],
+          "rationale": "Unbounded strings cause storage and memory issues."
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://testserver/orders",
+          "headers": {
+            "Authorization": "Bearer ***"
+          },
+          "body": {
+            "book_id": 1,
+            "quantity": 2,
+            "coupon": "samplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamp"
+          }
+        },
+        "response": {
+          "status": 422,
+          "elapsed_ms": 1.6,
+          "headers": {
+            "content-length": "10147",
+            "content-type": "application/json"
+          },
+          "body": "{\"detail\": [{\"type\": \"string_too_long\", \"loc\": [\"body\", \"coupon\"], \"msg\": \"String should have at most 20 characters\", \"input\": \"samplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesamplesa",
+          "body_truncated": true
+        },
+        "checks": [
+          {
+            "name": "status",
+            "passed": true,
+            "message": "expected 404 or 422, got 422"
+          },
+          {
+            "name": "latency",
+            "passed": true,
+            "message": "2 ms (limit 1000 ms)"
+          },
+          {
+            "name": "schema",
+            "passed": true,
+            "message": "matches 422 schema"
+          }
+        ],
+        "skipped": null
+      }
+    ],
+    "duration_ms": 1260.2
+  },
+  "groups": [
+    {
+      "endpoint": "GET /books/{book_id}",
+      "symptom_key": "server-error-5xx",
+      "case_ids": [
+        "getBook-negative-book-id-not-found",
+        "getBook-boundary-book-id-min-minus-1"
+      ],
+      "analysis": {
+        "title": "GET /books/{book_id} returns [500] instead of a client error",
+        "severity": "high",
+        "symptom": "2 request(s) produced a server error; expected [404].",
+        "probable_cause": "A lookup of a missing resource raises an exception (e.g. KeyError / NoResultFound) that is not translated into 404, so the framework returns 500.",
+        "evidence": [
+          "getBook-negative-book-id-not-found: expected 404, got 500",
+          "getBook-boundary-book-id-min-minus-1: expected 404 or 422, got 500"
+        ],
+        "suggested_fix": "Check for the missing resource explicitly and raise a 404 (or map the exception to 404 in an error handler); never let lookups fail with 500.",
+        "confidence": 0.8
+      }
+    },
+    {
+      "endpoint": "POST /orders",
+      "symptom_key": "accepted-invalid-input",
+      "case_ids": [
+        "createOrder-boundary-quantity-min-minus-1",
+        "createOrder-boundary-quantity-max-plus-1",
+        "createOrder-fuzz-quantity-int-overflow",
+        "createOrder-fuzz-quantity-negative"
+      ],
+      "analysis": {
+        "title": "POST /orders accepts input the contract forbids on quantity",
+        "severity": "high",
+        "symptom": "4 invalid request(s) were accepted with [201] instead of a 4xx.",
+        "probable_cause": "Request validation does not enforce the constraints declared in the OpenAPI contract on quantity (e.g. minimum/maximum or length limits missing from the request model), so out-of-range values reach business logic.",
+        "evidence": [
+          "createOrder-boundary-quantity-min-minus-1: expected 422, got 201; quantity: 0 is less than the minimum of 1",
+          "createOrder-boundary-quantity-max-plus-1: expected 422, got 201; quantity: 11 is greater than the maximum of 10",
+          "createOrder-fuzz-quantity-int-overflow: expected 404 or 422, got 201; quantity: 9223372036854775808 is greater than the maximum of 10",
+          "createOrder-fuzz-quantity-negative: expected 404 or 422, got 201; quantity: -1 is less than the minimum of 1; total: -32.5 is less than the minimum of 0"
+        ],
+        "suggested_fix": "Add the contract's constraints to the request model or validator and return 422/400 for violations; add these cases as regression tests.",
+        "confidence": 0.85
+      }
+    },
+    {
+      "endpoint": "GET /books/search",
+      "symptom_key": "slow-response",
+      "case_ids": [
+        "searchBooks-positive-happy-path",
+        "searchBooks-boundary-q-min-length",
+        "searchBooks-boundary-q-max-length"
+      ],
+      "analysis": {
+        "title": "GET /books/search exceeds its 500 ms latency budget",
+        "severity": "medium",
+        "symptom": "3 request(s) were slow: median 1203 ms, max 1204 ms (limit 500 ms).",
+        "probable_cause": "Latency is consistently above budget regardless of input, which points to a fixed cost in the handler such as an unindexed scan, a blocking call or an artificial delay, rather than payload size.",
+        "evidence": [
+          "searchBooks-positive-happy-path: 1204 ms (limit 500 ms)",
+          "searchBooks-boundary-q-min-length: 1203 ms (limit 500 ms)",
+          "searchBooks-boundary-q-max-length: 1203 ms (limit 500 ms)"
+        ],
+        "suggested_fix": "Profile the handler; add an index or cache for the query and remove blocking calls from the request path.",
+        "confidence": 0.65
+      }
+    }
+  ],
+  "analyzer": "rule-based"
+}

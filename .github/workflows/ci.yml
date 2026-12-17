@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install "ruff>=0.6"
+      - run: ruff check .
+      - run: ruff format --check .
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -e ".[all,dev]"
+      # No API keys are configured: planning and analysis use the offline mock or SDK fakes,
+      # and the target is the bundled demo API (in-process and over real HTTP via uvicorn).
+      - run: pytest --cov=apiagent --cov-report=term-missing
+      - name: Demo must find the three planted bugs
+        run: |
+          set +e
+          apiagent demo --out reports/
+          code=$?
+          set -e
+          test "$code" -eq 1 || { echo "expected exit code 1 (defects found), got $code"; exit 1; }
+          grep -q '| \*\*Defects found\*\* | \*\*3\*\* |' reports/demo-report.md
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.python-version == '3.12'
+        with:
+          name: demo-report
+          path: reports/

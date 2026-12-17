@@ -1,0 +1,167 @@
+openapi: 3.0.3
+info:
+  title: Bookstore Demo API
+  version: 1.0.0
+  description: >
+    The contract the demo API is supposed to honour. The implementation in main.py
+    deliberately breaks it in three places so the agent has something to find.
+servers:
+  - url: http://localhost:8000
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Book:
+      type: object
+      required: [id, title, author, price, stock]
+      properties:
+        id: {type: integer, minimum: 1, example: 1}
+        title: {type: string, example: Clean Code}
+        author: {type: string, example: Robert C. Martin}
+        price: {type: number, minimum: 0, example: 32.5}
+        stock: {type: integer, minimum: 0, example: 12}
+    OrderRequest:
+      type: object
+      required: [book_id, quantity]
+      additionalProperties: false
+      properties:
+        book_id: {type: integer, minimum: 1, example: 1}
+        quantity: {type: integer, minimum: 1, maximum: 10, example: 2}
+        coupon: {type: string, minLength: 3, maxLength: 20, example: WELCOME10}
+    Order:
+      type: object
+      required: [id, book_id, quantity, total, status]
+      properties:
+        id: {type: integer}
+        book_id: {type: integer}
+        quantity: {type: integer, minimum: 1, maximum: 10}
+        total: {type: number, minimum: 0}
+        status: {type: string, enum: [created]}
+    Error:
+      type: object
+      required: [detail]
+      properties:
+        detail: {}
+  responses:
+    Unauthorized:
+      description: Missing or invalid bearer token
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    NotFound:
+      description: Resource does not exist
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    ValidationError:
+      description: Request failed validation
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      operationId: health
+      summary: Liveness probe
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: {type: string, enum: [ok]}
+  /books:
+    get:
+      operationId: listBooks
+      summary: List books
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema: {type: integer, minimum: 1, maximum: 50, default: 10}
+      responses:
+        '200':
+          description: Books
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Book'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '422': {$ref: '#/components/responses/ValidationError'}
+  /books/search:
+    get:
+      operationId: searchBooks
+      summary: Full-text search over titles and authors
+      x-sla-ms: 500
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: {type: string, minLength: 2, maxLength: 50, example: code}
+      responses:
+        '200':
+          description: Matching books
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Book'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '422': {$ref: '#/components/responses/ValidationError'}
+  /books/{book_id}:
+    parameters:
+      - name: book_id
+        in: path
+        required: true
+        schema: {type: integer, minimum: 1, example: 1}
+    get:
+      operationId: getBook
+      summary: Get one book
+      responses:
+        '200':
+          description: The book
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Book'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/ValidationError'}
+    delete:
+      operationId: deleteBook
+      summary: Delete a book (admin only)
+      responses:
+        '204': {description: Deleted}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403':
+          description: Authenticated but not an admin
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /orders:
+    post:
+      operationId: createOrder
+      summary: Place an order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/OrderRequest'}
+      responses:
+        '201':
+          description: Order created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Order'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/ValidationError'}
